@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "python": "3.12.4",
+  "source_sha256": "b2a1721afd4ad54e25a31ea2c508cf96e277086718f2684bec11517faf997f20",
+  "rules": {
+    "mode": "ring",
+    "capacity": 32,
+    "clutter": 0.18,
+    "density": 0.06,
+    "idle_cost": true,
+    "restart_noise": false
+  },
+  "variants": {
+    "wake": {
+      "density": 0.06,
+      "idle_cost": true,
+      "restart_noise": true
+    },
+    "classic": {
+      "density": 0.0,
+      "idle_cost": false
+    },
+    "mines": {
+      "density": 0.06,
+      "idle_cost": false
+    },
+    "idle": {
+      "density": 0.0,
+      "idle_cost": true
+    },
+    "both": {
+      "density": 0.06,
+      "idle_cost": true
+    }
+  },
+  "ticks_per_second": 4,
+  "ticks": {
+    "move": 10,
+    "torpedo_step": 8,
+    "sonar": 32,
+    "reload": 180,
+    "refill": 40,
+    "endgame": 480,
+    "limit": 1200
+  },
+  "sonar": {
+    "range": 9,
+    "beam_degrees": 90,
+    "bearing_degrees": 15,
+    "hearing_degrees": 45,
+    "distance_bins": 3,
+    "intercept": 12,
+    "side": 4
+  },
+  "mines": {
+    "per_scan_detection": 0.9,
+    "loss": 8,
+    "noise_range": 12
+  },
+  "energy": {
+    "move": 1,
+    "ping": 2,
+    "fire": 4,
+    "depot_remote": 8,
+    "idle_start_s": 20,
+    "idle_repeat_s": 10,
+    "losses": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "wake_after_s": 16
+  },
+  "weapons": {
+    "hp": 2,
+    "range_steps": 9,
+    "homing": 1,
+    "warning": 5
+  },
+  "runs": {
+    "matrix": {
+      "file": "docs/matrix.csv",
+      "args": [
+        "--start",
+        "4000",
+        "--seeds",
+        "400",
+        "--matrix"
+      ],
+      "sha256": "ef48ba6bf8fd21b7c9ca972f8d5a8fc48f6510184f0625df4d57f1e1664f5ad0",
+      "matches": 10400
+    },
+    "current": {
+      "file": "docs/current.csv",
+      "args": [
+        "--start",
+        "5200",
+        "--seeds",
+        "160",
+        "--fleets",
+        "6"
+      ],
+      "sha256": "e2a68f87646134a2bd8f56b2fb24cc85ebe8b2f3eb8953af34e3e1690d12d664",
+      "matches": 2252
+    },
+    "stress": {
+      "file": "docs/stress.csv",
+      "args": [
+        "--start",
+        "6000",
+        "--seeds",
+        "200",
+        "--stress"
+      ],
+      "sha256": "36de59bdfc4c4710ce52d7f1341a098110088af33c4f651f87b1d21a6808f40f",
+      "matches": 2000
+    },
+    "wake": {
+      "file": "docs/wake.csv",
+      "args": [
+        "--start",
+        "6000",
+        "--seeds",
+        "200",
+        "--stress",
+        "--variant",
+        "wake"
+      ],
+      "sha256": "4e5a02215a7ea5dd1d25b6a8734f00bfa2d760857730b847d2d58000f20b0b20",
+      "matches": 2000
+    }
+  }
+}

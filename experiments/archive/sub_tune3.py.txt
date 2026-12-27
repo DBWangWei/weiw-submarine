@@ -1,0 +1,19 @@
+import math,random,statistics
+from submarine import bots
+from submarine.game import match,Game,make_chart,clear,Rules
+
+def custom_match(side,count,seed,rules):
+    rng = random.Random(seed + 101)
+    chart = make_chart(side, seed)
+    cells = [(x, y) for x in range(side) for y in range(side) if chart.water((x, y))]
+    rng.shuffle(cells)
+    for a in cells:
+        for b in cells:
+            if bounds[0] <= math.dist(a,b) <= bounds[1] and clear(a,b,chart.rocks):
+                pair = [a, b]
+                rng.shuffle(pair)
+                return Game(chart,pair,seed,Rules(capacity=power))
+bots.match=custom_match
+for bounds,power in [((7,9),32),((8,10),32),((8,11),32),((8,11),44),((8,10),48),((7,9),48),((8,12),48)]:
+    gs=[bots.run(i,'ring',['tracker','tracker']) for i in range(120)]
+    print(bounds, power, statistics.median(g.tick/4 for g in gs),sum(0 < (b.first_clue or 0)<=120 for g in gs for b in g.stats)/2.4,sum(180<=g.tick/4<300 for g in gs)/1.2,sum(len(g.live)>1 for g in gs))

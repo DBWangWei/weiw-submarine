@@ -1,0 +1,351 @@
+#film {
+  --map: var(--film-map);
+  width: calc(var(--map) + 372px);
+  padding: 0 20px 15px;
+  max-width: 97vw;
+  max-height: var(--film-limit, none);
+  border-color: #41617b;
+  background: linear-gradient(165deg, #122940, #091828 56%);
+}
+#film::backdrop {
+  background: #020914d9;
+}
+.filmHead,
+.transport,
+.boatInfo,
+.moment,
+.indexHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.filmHead {
+  height: 54px;
+  margin: 0 -20px 14px;
+  padding-inline: 20px;
+  color: var(--aqua);
+}
+.filmHead h2 {
+  font-size: 17px;
+  color: #f4fbff;
+}
+#filmMeta {
+  color: #9cb7cc;
+  font: 13px var(--mono);
+}
+#exitFilm {
+  font-size: 24px;
+  line-height: 30px;
+  width: 30px;
+  margin-left: auto;
+  color: #a2bcd0;
+}
+.theater {
+  display: grid;
+  grid-template-columns: var(--map) minmax(0, 1fr);
+  gap: 20px;
+}
+.filmMap {
+  display: grid;
+  grid-template-rows: 18px 1fr;
+  grid-template-columns: 18px 1fr;
+  aspect-ratio: 1;
+  width: 100%;
+  position: relative;
+}
+.filmMap canvas {
+  grid-area: 2/2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #40809b;
+  min-width: 0;
+  min-height: 0;
+}
+.filmX,
+.filmY {
+  display: grid;
+  color: #93afc5;
+  font: 11px var(--mono);
+  place-items: center;
+}
+.filmX {
+  grid-area: 1/2;
+  grid-template-columns: repeat(21, 1fr);
+}
+.filmY {
+  grid-area: 2/1;
+  grid-template-rows: repeat(21, 1fr);
+}
+.director {
+  height: var(--map);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  overflow-y: auto;
+}
+.boatInfo {
+  --tone: var(--aqua);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  padding: 9px 12px;
+  border-left: 3px solid var(--tone);
+  background: #18314985;
+  border-radius: 3px;
+}
+.boatInfo.enemy {
+  --tone: #ff917b;
+}
+.boatInfo b {
+  font-size: 13px;
+  color: var(--tone);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.boatInfo span {
+  font: 13px var(--mono);
+}
+.boatInfo p {
+  grid-column: span 2;
+  margin: 0;
+  color: #b4cbdc;
+  font-size: 13px;
+}
+.analysis {
+  background: linear-gradient(110deg, #163b49, #102939);
+  border: 1px solid #265463;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.analysis small {
+  color: #8be7db;
+  font: 600 12px var(--mono);
+  letter-spacing: 0.08em;
+}
+.analysis h3 {
+  margin: 7px 0;
+  font-size: 17px;
+}
+.analysis p {
+  font-size: 14px;
+  color: #c5deea;
+  line-height: 1.68;
+  margin: 0;
+}
+.indexHead {
+  margin: 5px 0 0;
+  font-size: 14px;
+  justify-content: space-between;
+}
+.indexHead small {
+  font-size: 12px;
+  color: var(--dim);
+  font-weight: 400;
+}
+.momentList {
+  position: relative;
+  min-height: 74px;
+  overflow: auto;
+  border-top: 1px solid #274055;
+  scrollbar-width: thin;
+  scrollbar-color: #395671 transparent;
+}
+.moment {
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid #21394e;
+  color: #c4d6e6;
+  min-height: 39px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.moment time {
+  color: #98b5cf;
+  font: 13px var(--mono);
+  width: 65px;
+}
+.moment b {
+  margin-left: auto;
+  color: #6a92af;
+}
+.moment.current {
+  color: var(--aqua);
+  background: #12414b;
+}
+.moment.current time,
+.moment.current b {
+  color: inherit;
+}
+.timeline {
+  position: relative;
+  margin: 17px 0 9px;
+  height: 20px;
+}
+#scrub {
+  cursor: pointer;
+  height: 5px;
+  border-radius: 6px;
+  position: absolute;
+  left: 0;
+  top: 8px;
+  margin: 0;
+  width: 100%;
+  background: linear-gradient(90deg, var(--aqua) var(--done), #354f65 var(--done));
+  appearance: none;
+  -webkit-appearance: none;
+  accent-color: var(--aqua);
+}
+#scrub::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--aqua);
+  border: 2px solid #072634;
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+  box-shadow: 0 0 9px #46e2d388;
+}
+#marks {
+  position: absolute;
+  inset: 0 8px;
+  pointer-events: none;
+}
+#marks i {
+  position: absolute;
+  top: -2px;
+  width: 2px;
+  height: 7px;
+  background: #ffc174;
+}
+.transport .primary {
+  height: 35px;
+  min-width: 90px;
+}
+#speed {
+  margin-left: auto;
+}
+#elapsed {
+  font: 14px var(--mono);
+  color: #cbe2f4;
+}
+@media (max-width: 815px), (max-height: 580px) {
+  #film {
+    width: min(595px, 96vw);
+    --map: 100%;
+    padding: 0 12px 12px;
+  }
+  .filmHead {
+    margin: 0 -12px 6px;
+    padding-inline: 12px;
+    height: 44px;
+    gap: 7px;
+  }
+  #filmMeta {
+    font-size: 11px;
+  }
+  .theater {
+    display: contents;
+  }
+  .director {
+    height: auto;
+    margin-top: 16px;
+  }
+  .momentList {
+    max-height: 200px;
+  }
+  #film[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  #film > * {
+    flex-shrink: 0;
+  }
+  .filmMap {
+    order: 1;
+  }
+  .timeline {
+    order: 2;
+  }
+  .transport {
+    order: 3;
+  }
+  .director {
+    order: 4;
+  }
+  .transport {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .transport .primary,
+  .transport button:not(.primary),
+  #speed {
+    padding: 6px;
+    min-width: auto;
+    font-size: 12px;
+  }
+  #elapsed {
+    font-size: 11px;
+  }
+  .stored time {
+    font-size: 11px;
+  }
+}
+.exports {
+  display: flex;
+  margin-left: auto;
+  gap: 6px;
+}
+.exports[hidden] {
+  display: none;
+}
+.exports button,
+#filmMusic,
+#filmEffects {
+  color: #a9c1d6;
+  border: 1px solid #34516b;
+  background: #102439;
+  border-radius: 6px;
+  font: 600 12px system-ui;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+#film button[aria-pressed='true'] {
+  border-color: #3d9b97;
+  color: #8bf9df;
+  background: #123e45;
+}
+#film button[aria-pressed='false'] {
+  text-decoration: line-through;
+}
+#film .transport {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#film .filmHead {
+  gap: 8px;
+}
+#film .filmHead h2 {
+  white-space: nowrap;
+}
+#film #filmMeta {
+  overflow: auto;
+  max-height: 3em;
+}
+@media (max-width: 580px) {
+  #film .filmHead {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 42px;
+    padding-block: 6px;
+  }
+  #film #filmMeta {
+    order: 5;
+    width: 100%;
+  }
+  #film .exports button {
+    padding: 5px;
+  }
+}

@@ -1,0 +1,7 @@
+import sys,csv,statistics as st,collections as c
+rows=list(csv.DictReader(open(sys.argv[1])))
+for tag in ['classic','mines','idle','both']:
+ for a,b in [('tracker','camp')]+([('tracker','silent'),('tracker','hunter'),('hunter','camp'),('hunter','silent'),('camp','silent'),('reader','tracker'),('reader','hunter'),('reader','silent'),('reader','camp')] if tag=='both' else []):
+  ls=[g for g in rows if g['variant']==tag and {g['left'],g['right']}=={a,b}]
+  scores=c.Counter([g['left'],g['right']][int(g['winner'])] if g['winner'] else g['ending'] for g in ls)
+  print(tag,a,b,scores,'median',st.median(float(g['elapsed']) for g in ls),'mines',*[sum(int(g['mines'+str(int(g['left']!=x))]) for g in ls) for x in [a,b]], 'pump',*[sum(int(g['pumps'+str(int(g['left']!=x))]) for g in ls) for x in [a,b]])

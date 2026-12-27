@@ -1,0 +1,30 @@
+from submarine import bots
+from submarine.game import Order, HZ
+from multiprocessing import Pool
+import collections
+class Drifter(bots.Pilot):
+    def __init__(self,style,seed):
+        super().__init__('camp' if style=='drifter' else style, seed)
+        self.drift = style=='drifter'
+        self.anchor=None
+    def order(self,v):
+        if self.drift and self.anchor is not None and self.anchor!=v.pos:
+            self.anchor=None
+            self.listen(v)
+            return Order('stop')
+        can_act= self.next_action<=v.tick
+        act=super().order(v)
+        if self.drift and not act and can_act and v.idle>=14*HZ and v.heading is None and not v.refill:
+            self.anchor=v.pos
+            return self.move(v,self.rng.randrange(8)*45)
+        return act
+bots.Pilot=Drifter
+def sim(t):
+    seed, style, i=t
+    s=[style]
+    s.insert(i,'drifter')
+    g=bots.run(seed,'ring',s)
+    return style, ('drifter' if g.live==[i] else 'draw' if len(g.live)!=1 else 'other')
+if __name__=='__main__':
+    with Pool(5) as p:
+        print(collections.Counter(p.map(sim,[(seed,s,i) for s in bots.STYLES[:-1] for seed in range(6000,6100) for i in [0,1]])))

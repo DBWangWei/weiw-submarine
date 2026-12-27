@@ -1,0 +1,28 @@
+import pexpect,os,time
+c=pexpect.spawn(os.path.abspath('Submarine.command'),cwd='/tmp',env={**os.environ,'TERM':'xterm-256color','LANG':'zh_CN.UTF-8'},dimensions=(24,80),encoding='utf-8',timeout=10)
+c.expect('Enter 开始')
+c.send('\r')
+c.expect('艇体')
+c.send(' ')
+c.expect('扫到 2')
+c.send('x')
+def pump(seconds):
+ out=''
+ end=time.monotonic()+seconds
+ while time.monotonic()<end:
+  try: out+=c.read_nonblocking(16384,timeout=.1)
+  except pexpect.TIMEOUT: pass
+ return out
+s=pump(3.4)
+c.send('s')
+s+=pump(5.1)
+c.send(' ')
+s=pump(.9)
+assert 'R' in s,repr(s[-500:])
+c.send('2fw')
+s=pump(.9)
+assert '发射' in s,repr(s[-500:])
+c.send('\x1b')
+c.expect(pexpect.EOF)
+c.close()
+print('Pass: double ping, cross-bearing reef, fire + turn, exit',c.exitstatus)

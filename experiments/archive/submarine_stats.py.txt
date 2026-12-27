@@ -1,0 +1,13 @@
+import csv, collections as c, statistics as s,sys
+rows=list(csv.DictReader(open(sys.argv[1] if len(sys.argv)>1 else 'docs/trials.csv')))
+for mode in ['ring','listen','depot','none']:
+ a=[g for g in rows if g['mode']==mode and g['left']==g['right']=='hunter' and g['players']=='2']
+ f=[float(g['elapsed']) for g in a]
+ print(mode,len(a),'median',s.median(f),'quart', s.quantiles(f), '3m',sum(180<=t<300 for t in f), 'early',sum(int(g['early']) for g in a),'hits', sum(int(g['hits']) for g in a),'shots',sum(int(g['shots']) for g in a),c.Counter(g['ending'] for g in a))
+ b=[g for g in a if float(g['elapsed'])>=120]
+ late=[float(g['first_late_hit']) for g in b if g['first_late_hit']]
+ print('enter',len(b), 'late hits',len(late),'med',s.median(late),'early hit median',s.median(float(g['first_hit']) for g in a if g['first_hit']), 'wins',c.Counter(g['winner'] for g in a))
+for other in ['silent','camp','blind']:
+ a=[g for g in rows if other in [g['left'],g['right']]]
+ print(other,len(a),c.Counter([g['left'],g['right']][int(g['winner'])] if g['winner'] else g['ending'] for g in a), s.median(float(g['elapsed']) for g in a))
+print([g for g in rows if g['players']=='100'])

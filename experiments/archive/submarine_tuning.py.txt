@@ -1,0 +1,9 @@
+from submarine.bots import *
+import submarine.game as g
+import statistics as st
+for move,speed, reload in [(12,7,30),(10,7,30),(10,8,30),(9,8,36),(10,7,40),(10,9,36),(8,6,36),(10,8,38)]:
+ g.MOVE=move
+ g.SPEED=speed
+ g.RELOAD=4*reload
+ gs=[run(i,'ring',['hunter']*2) for i in range(80)]
+ print(move,speed,reload,'med',st.median(m.tick/4 for m in gs),'quart',st.quantiles([m.tick/4 for m in gs]),'timeouts',sum(len(m.live)>1 for m in gs),'3-5',sum(180<=m.tick/4<300 for m in gs),'zone',sum(sum(b.storm_hits for b in m.stats)>0 for m in gs))

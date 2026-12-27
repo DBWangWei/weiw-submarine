@@ -1,0 +1,183 @@
+/* Portable replay. Keep the map usable with or without a host theme. */
+:root {
+  --aqua: var(--chart-2, #56ebdd);
+  --dim: var(--muted-foreground, #7691ac);
+  --mono: var(--font-mono, 'SFMono-Regular', Menlo, monospace);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif);
+  font-size: 14px;
+  color-scheme: dark;
+  background: #071525;
+  color: #e3f0fe;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: clamp(10px, 2.5vw, 28px);
+}
+#film[open] {
+  display: block;
+  position: static;
+  max-height: none;
+  max-width: 1020px;
+  width: 100%;
+  padding: 0;
+  margin: 0 auto;
+  background: transparent;
+  color: var(--foreground, #e3f0fe);
+  border: 0;
+}
+button {
+  border: 0;
+  background: none;
+  font: inherit;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(1.18);
+}
+.filmHead {
+  height: auto;
+  margin: 0 0 12px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+.filmHead svg {
+  display: none;
+}
+.filmHead h2,
+#filmMeta {
+  margin: 0;
+  color: inherit;
+}
+#filmMeta {
+  margin-left: auto;
+  font-size: 12px;
+}
+#film .theater {
+  display: grid;
+  grid-template-columns: minmax(0, 1.64fr) minmax(255px, 1fr);
+  gap: 14px;
+}
+#film .director {
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  gap: 7px;
+}
+.filmX,
+.filmY {
+  font-size: 10px;
+  color: var(--muted-foreground, #9ab6d2);
+}
+.filmMap {
+  align-self: start;
+}
+.boatInfo,
+.analysis {
+  background: #122b41;
+  color: #e1f5ff;
+}
+.boatInfo {
+  --tone: #5ffff0;
+}
+.boatInfo.enemy {
+  --tone: #ff917b;
+}
+.boatInfo span,
+.boatInfo b {
+  font-size: 12px;
+}
+.analysis {
+  padding: 12px;
+}
+.analysis p {
+  font-size: 13px;
+}
+.analysis h3 {
+  font-size: 15px;
+}
+.momentList {
+  max-height: 132px;
+  overflow-y: auto;
+}
+.moment,
+#elapsed {
+  color: inherit;
+}
+.moment {
+  min-height: 33px;
+  border-color: var(--border, #8295aa55);
+}
+.moment:hover {
+  color: white;
+}
+.moment.current {
+  color: #70ffe4;
+}
+.transport button.primary {
+  background: #5cebdd;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #062638;
+}
+#film .transport button:not(.primary),
+#speed {
+  background: #17354d;
+  color: #e0f5ff;
+  padding: 7px;
+  border-radius: 6px;
+  border: 0;
+}
+@media (max-width: 615px) {
+  #film[open] {
+    display: flex;
+  }
+  #film .theater {
+    display: contents;
+  }
+  #film .director {
+    margin-top: 12px;
+  }
+  #film .transport {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #film #elapsed {
+    grid-column: 1/-1;
+    grid-row: 1;
+    justify-self: center;
+    font-size: 13px;
+  }
+  #film #speed {
+    width: 100%;
+  }
+  #film .transport button {
+    min-height: 34px;
+  }
+  #filmMeta {
+    font-size: 11px;
+  }
+  .filmHead h2 {
+    font-size: 15px;
+  }
+}
+@media (min-width: 616px) {
+  #film .director {
+    min-height: 475px;
+    align-self: stretch;
+  }
+  .analysis {
+    min-height: 157px;
+  }
+  .momentList {
+    flex: 1 1 124px;
+  }
+}
+.momentList:focus {
+  outline: 0;
+}

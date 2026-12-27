@@ -1,0 +1,12 @@
+{
+  "版本": 1,
+  "首个种子": 7000,
+  "地图数": 20,
+  "边长": 21,
+  "策略": ["../strategies/ambush.json", "../strategies/probe.json", "reader", "camp"],
+  "场景": {
+    "默认": {},
+    "无静默惩罚": {"idle_cost": false},
+    "久停起步声": {"restart_noise": true}
+  }
+}

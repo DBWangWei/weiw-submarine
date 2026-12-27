@@ -1,0 +1,14 @@
+{
+  "版本": 1,
+  "首个种子": 40,
+  "地图数": 8,
+  "边长": 21,
+  "策略": ["../strategies/stock.json", "tracker"],
+  "场景": {
+    "原版": {},
+    "加清雷": {"detonate_mines": true},
+    "再限四枚": {"detonate_mines": true, "ammo_capacity": 4},
+    "再开巡航": {"detonate_mines": true, "ammo_capacity": 4, "bot_guidance": true},
+    "巡航限两枚": {"detonate_mines": true, "ammo_capacity": 2, "bot_guidance": true}
+  }
+}

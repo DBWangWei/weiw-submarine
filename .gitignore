@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+replays/
+.DS_Store
+
+# Personal game data, local exports and version snapshots
+/runs/
+/Submarine-v*.zip
+.env
+.env.*
+.venv/
+.pytest_cache/

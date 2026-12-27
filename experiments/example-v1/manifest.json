@@ -1,0 +1,18 @@
+{
+  "python": "3.12.4",
+  "hz": 4,
+  "matches": 48,
+  "sha256": {
+    "experiment.json": "2bd4d7e5deb72f159f6a6bbca2ff6d8bbecd5cf8ce6d791f5ec5c66fdd1ff8e3",
+    "matches.csv": "0e19549ba12add4f0166734fd511acd6d9cdc594235b9537be3201c587a6becd",
+    "policy-01.json": "4796ca314eb76f094156c90914abeb04b7f9ba274c84d482d177eff4b064babc",
+    "policy-02.json": "d0251f2a14b32cfccfcdfe82b70792862d7d1ee5797871e5b91062fec3627a6e",
+    "replay-001.md": "a7e2b5b07b06badce58a7eb6209791a9cc4cbd92f2539b61b32129b13b687def",
+    "replay-002.md": "cef0f3fad199ebbbe0bd56d34f8a43d727fba9ec41b3b7e32fea69edf60863bb",
+    "replay-025.md": "238ab5c93817f0e21600d714169fed3b2b6d59106cd1ffe244264d3e5e6783da",
+    "replay-026.md": "95c6cf67687508228a0d8fbac8fb45d72048aba9bba5f072019adf265c2a54a6",
+    "replays.zip": "027bf2ae1856f1d3d8049d679d6657684018c6582b64ecbdaf9fc60f027fd805",
+    "source.zip": "c403ddf82c6125ad01324bee1b1fac3aee4625a7846203bb5ad71b8f030e2166",
+    "summary.md": "82415810892bdddf92e0cdf4711da082f0befa9153e02d25e1a8f5636f5e0fe4"
+  }
+}

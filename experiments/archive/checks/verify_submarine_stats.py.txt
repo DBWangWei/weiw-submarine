@@ -1,0 +1,29 @@
+from submarine.trials import trial
+from pathlib import Path
+from collections import Counter
+import statistics, csv, random, re
+for path in (Path('README.md'),*Path('docs').glob('*.md')):
+ for url in re.findall(r'\]\(([^)]+)\)', path.read_text()):
+  if '://' not in url:
+   assert (path.parent / url).is_file(),(path,url)
+print("local links OK")
+for basename,count in [('matrix',10400),('current',2252),('stress',2000),('wake',2000)]:
+ rows=list(csv.DictReader(open('docs/'+basename+'.csv')))
+ assert len(rows)==count
+ assert len(set((r['seed'],r['variant'],r['mode'],r['players'],r['left'],r['right']) for r in rows))==count
+ for row in random.Random(45).sample([g for g in rows if g['players']=='2'],16):
+  task=int(row['seed']),row['mode'],int(row['side']),[row['left'],row['right']],row['variant']
+  current=trial(task)
+  assert {k:'' if v is None else str(v) for k,v in current.items()}==row,(row,current)
+ if basename=='matrix':
+  for tag,score in [('classic',496),('mines',512),('idle',368),('both',356)]:
+   group=[g for g in rows if g['variant']==tag and {g['left'],g['right']}=={'camp','tracker'}]
+   assert len(group)==800
+   assert sum(g['winner']!='' and [g['left'],g['right']][int(g['winner'])]=='camp' for g in group)==score
+ if basename=='current':
+  group=[g for g in rows if g['players']=='2' and g['left']==g['right'] and g['mode']=='ring']
+  assert len(group)==160
+  assert sum(int(g['early']) for g in group)==301
+  assert statistics.median([float(g['elapsed']) for g in group])==173.625
+  assert sum(180<=float(g['elapsed'])<300 for g in group)==74
+ print(basename,len(rows),'unique rows, sample replay matched')

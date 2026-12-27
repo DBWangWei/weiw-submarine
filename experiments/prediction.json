@@ -1,0 +1,8 @@
+{
+  "版本": 1,
+  "首个种子": 8000,
+  "地图数": 60,
+  "边长": 21,
+  "策略": ["../strategies/probe.json", "../strategies/preempt.json", "../strategies/ambush.json", "reader"],
+  "场景": {"默认": {}}
+}

@@ -1,0 +1,27 @@
+import os, pexpect, sys, time
+prog='/usr/bin/python3' if not sys.argv[1:] else sys.argv[1]
+child=pexpect.spawn(prog,['-m','submarine','--seed','12'], env={**os.environ,'TERM':'xterm-256color','LANG':'zh_CN.UTF-8'}, dimensions=(24,80),encoding='utf-8',timeout=5)
+try:
+ child.expect('Enter 开始')
+ child.send('\r')
+ child.expect('艇体')
+ child.send(' ')
+ child.expect('扫到')
+ child.send('1')
+ child.send('f')
+ child.expect('发射 ')
+ child.send('w')
+ child.expect('移格')
+ child.send('h')
+ child.expect('已暂停')
+ child.send('\r')
+ child.expect('艇体')
+ child.send('u')
+ child.expect('上浮暴露')
+ child.send('\x1b')
+ child.expect(pexpect.EOF)
+ child.close()
+ print('pty ok',prog,child.exitstatus)
+except Exception:
+ print(child.before[-1200:])
+ raise

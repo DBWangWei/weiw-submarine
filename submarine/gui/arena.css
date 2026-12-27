@@ -1,0 +1,648 @@
+#arena {
+  --chart: min(min(76dvh, 96dvh - 174px), calc(95vw - 462px), 920px);
+  padding: 20px 24px;
+  width: min(920px, 96vw);
+  max-height: 96dvh;
+  color: #def1ff;
+  background: linear-gradient(130deg, #112a40, #091828 67%);
+  font-size: 14px;
+}
+#arena[data-stage='battle'] {
+  width: calc(var(--chart) + 462px);
+}
+#arena :is(button, select, input) {
+  border-radius: 6px;
+  border: 1px solid #315169;
+  background: #112c41;
+  padding: 7px 11px;
+  font: 600 14px system-ui;
+  color: #c7e2f1;
+  min-width: 0;
+}
+#arena :is(button, select):enabled {
+  cursor: pointer;
+}
+#arena :is(button, select):enabled:hover {
+  background: #23455c;
+}
+#arena [aria-pressed='true'],
+#arena [aria-pressed='true']:hover {
+  background: #124345;
+  color: #80f3df;
+  border-color: #49baad;
+}
+#arena button.primary {
+  background: #6fecd8;
+  color: #092536;
+  border-color: transparent;
+  padding: 10px 26px;
+}
+#arena button.primary:hover {
+  background: #affff4;
+}
+#arena :disabled {
+  opacity: 0.47;
+  cursor: default;
+}
+.fleetHead,
+.fleetBottom,
+.rosterHead,
+#fleetTop,
+#pilots label,
+.fleetFields label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fleetHead {
+  margin: 0 0 15px;
+}
+.fleetHead small {
+  color: #6ee5d3;
+  font: 600 11px var(--mono);
+  letter-spacing: 2px;
+}
+.fleetHead h2 {
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  margin-top: 3px;
+}
+#arena #fleetClose {
+  font-size: 22px;
+  background: none;
+  border: 0;
+}
+#fleetTop {
+  margin-left: auto;
+}
+#fleetTime {
+  font: 700 22px var(--mono);
+  letter-spacing: 1px;
+}
+.modeTabs {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(4, 1fr);
+}
+#arena .modeTabs button {
+  height: 46px;
+}
+#fleetSetup {
+  display: grid;
+  grid-template-columns: 37% minmax(0, 1fr);
+  gap: 26px;
+  margin: 22px 0;
+}
+.fleetFields label {
+  margin-bottom: 10px;
+  color: #bdcfdf;
+}
+#arena .fleetFields :is(input, select) {
+  width: 64%;
+}
+#fleetRules,
+#setupHint,
+#fleetHint {
+  font-size: 13px;
+  color: #a3c0d6;
+  line-height: 1.7;
+}
+#fleetTotal {
+  color: #8de3d8;
+  font: 600 13px/1.5 system-ui;
+  margin: -2px 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+#fleetRules {
+  padding: 12px;
+  border-left: 2px solid #497484;
+  background: #0a1e2e;
+}
+#arena .checkLine {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 9px;
+  font-weight: 600;
+  color: #dbf3ff;
+  justify-content: flex-start;
+  margin: 10px 0 5px;
+}
+#arena .checkLine input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--aqua);
+  margin: 0;
+  cursor: pointer;
+}
+#battleVars {
+  border-top: 1px solid #29475d;
+  padding-bottom: 3px;
+}
+#battleVars .checkLine {
+  margin-bottom: 10px;
+}
+#mirrorHint {
+  display: block;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #99b7cc;
+}
+#pilots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  margin-top: 16px;
+  max-height: min(44dvh, 395px);
+  overflow-y: auto;
+}
+.fleetGroup {
+  border-top: 2px solid var(--team);
+  padding: 8px 12px;
+  background: #0616249c;
+  border-radius: 4px;
+}
+.groupTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 30px;
+  color: var(--team);
+  font-weight: 700;
+}
+#arena .groupTitle button {
+  color: #b9d4e6;
+  background: none;
+  border: none;
+  font-size: 12px;
+  padding: 4px;
+}
+#pilots label {
+  min-height: 43px;
+  padding: 5px 0;
+  border-bottom: 1px solid #173144;
+}
+#pilots label:last-child {
+  border: 0;
+}
+#pilots b,
+.fleetBoat b {
+  color: var(--team);
+  font: 700 14px var(--mono);
+}
+#arena #pilots select {
+  flex: 1;
+  padding-block: 5px;
+}
+.fleetBattle {
+  display: grid;
+  grid-template-columns: var(--chart) minmax(0, 1fr);
+  gap: 18px;
+}
+.fleetSea {
+  width: var(--chart);
+  aspect-ratio: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.fleetSea canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+.fleetBattle aside {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  height: var(--chart);
+  overflow: auto;
+}
+.fleetBottom {
+  margin-top: 14px;
+  border-top: 1px solid #2c4c63;
+  padding-top: 14px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#fleetHint {
+  margin-left: auto;
+}
+#fleetResult {
+  position: absolute;
+  top: 40%;
+  width: 100%;
+  background: #031629dd;
+  padding: 22px;
+  color: #fff5be;
+  font-size: 26px;
+  text-align: center;
+  font-weight: bold;
+}
+#arena #fleetExport {
+  color: #96f1df;
+  border-color: #42877e;
+  background: #11393d;
+}
+#arena #fleetExport:hover {
+  background: #1d5255;
+}
+#filmNote {
+  color: #a1f6e9;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.fleetBattle aside > *:empty {
+  display: none;
+}
+#fleetScore,
+#fleetFlags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  flex-shrink: 0;
+}
+.fleetTeam {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(115deg, color-mix(in srgb, var(--team) 12%, #061723), #081b2b);
+  border-top: 3px solid var(--team);
+  color: var(--team);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+.fleetTeam b {
+  font: 700 23px var(--mono);
+}
+.fleetTeam span {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c0d6e4;
+}
+.fleetTeam strong {
+  display: block;
+  font: 700 36px/1.14 var(--mono);
+  color: var(--team);
+}
+.fleetTeam strong.afloat {
+  font-size: 25px;
+  padding-top: 7px;
+  color: #fff;
+}
+#fleetScore.multi {
+  gap: 5px;
+}
+.multi .fleetTeam {
+  padding: 5px 10px;
+  border-top: 0;
+  border-left: 3px solid var(--team);
+  gap: 4px;
+}
+.multi .fleetTeam b {
+  font-size: 17px;
+}
+.multi .fleetTeam strong {
+  font-size: 24px;
+}
+.multi .fleetTeam .afloat {
+  font-size: 20px;
+  padding-top: 4px;
+}
+#fleetFlags > div {
+  padding: 6px 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--team);
+  background: #071929;
+  border-radius: 4px;
+}
+#fleetFlags .dropped {
+  color: #ffde8a;
+  box-shadow: inset 0 0 0 1px #ffbc6a;
+}
+#fleetTactics {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+.tacticsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 8px;
+}
+.tacticsHead strong {
+  letter-spacing: 0.05em;
+}
+#fleetLive {
+  color: #dcf1fa;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#fleetRoster {
+  display: grid;
+  gap: 3px;
+  max-height: min(38dvh, 356px);
+  overflow: auto;
+}
+.fleetBoat {
+  display: grid;
+  grid-template-columns: auto minmax(78px, auto) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--team);
+  background: #061625;
+  border-radius: 3px;
+  color: #b7cfe2;
+  font-size: 14px;
+}
+.fleetBoat em {
+  text-align: right;
+  color: #f2faff;
+  font-style: normal;
+}
+.fleetBoat small {
+  font: 12px var(--mono);
+  color: var(--team);
+  letter-spacing: 2px;
+}
+.fleetBoat.lost {
+  opacity: 0.56;
+}
+#fleetStatus {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #aed1e4;
+  border-block: 1px solid #254158;
+  padding: 6px 0;
+}
+#fleetStatus b {
+  color: #a1f6e9;
+}
+#fleetOrders:not(:empty) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+#arena #fleetOrders button {
+  text-align: left;
+  white-space: nowrap;
+  font-size: 13px;
+  padding: 6px;
+}
+#fleetOrders kbd {
+  margin-right: 6px;
+}
+#fleetEvents {
+  min-height: 70px;
+  font-size: 13px;
+  line-height: 2;
+  overflow: auto;
+  color: #d6e4ef;
+}
+#fleetEvents time {
+  font: 12px var(--mono);
+  color: #81a3b9;
+}
+#fleetEvents div {
+  border-bottom: 1px solid #192f43;
+}
+@media (max-width: 940px), (max-height: 595px) {
+  #arena {
+    --chart: min(87vw, 600px);
+    padding: 14px;
+  }
+  #arena[data-stage='battle'] {
+    width: calc(var(--chart) + 30px);
+  }
+  .fleetBattle {
+    display: block;
+  }
+  .fleetBattle aside {
+    height: auto;
+    margin-top: 12px;
+  }
+  #fleetEvents {
+    height: 105px;
+  }
+  .fleetHead,
+  #fleetTop {
+    flex-wrap: wrap;
+  }
+  #fleetTop {
+    gap: 5px;
+  }
+  #fleetTime {
+    font-size: 16px;
+  }
+  .fleetHead h2 {
+    font-size: 16px;
+  }
+  .fleetHead small {
+    display: none;
+  }
+  #arena :is(select, button, input) {
+    font-size: 12px;
+    padding: 6px;
+  }
+  #fleetSetup {
+    display: block;
+  }
+  .fleetFields {
+    margin-bottom: 12px;
+  }
+  .modeTabs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+#teamMusic {
+  margin-block: 8px;
+  font-size: 13px;
+  color: #94ded6;
+}
+#teamMusic summary {
+  cursor: pointer;
+  padding: 6px 2px;
+}
+#teamMusic div {
+  max-height: 155px;
+  overflow: auto;
+}
+#teamMusic label {
+  padding: 1px 4px;
+}
+
+@media (max-width: 550px) {
+  #pilots {
+    gap: 6px;
+  }
+  .fleetGroup {
+    padding: 4px 6px;
+  }
+  #pilots label {
+    gap: 3px;
+  }
+  .fleetTeam {
+    padding: 6px 9px;
+  }
+  .fleetTeam strong {
+    font-size: 29px;
+  }
+  .fleetTeam strong.afloat {
+    font-size: 21px;
+  }
+  .fleetBoat {
+    gap: 6px;
+    padding: 6px;
+    font-size: 13px;
+  }
+  #arena #fleetOrders {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #arena[data-stage='battle'] .fleetHead > div:first-child {
+    flex: 1;
+  }
+  #arena[data-stage='battle'] #fleetTop {
+    order: 2;
+    width: 100%;
+  }
+}
+#mineKey:not(:empty),
+#mineKey > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#mineKey:not(:empty) {
+  margin: 0 auto;
+  gap: 18px;
+}
+#mineKey > span {
+  line-height: 1.1;
+}
+#mineKey img {
+  width: 30px;
+  height: 30px;
+}
+#mineKey b {
+  font-size: 14px;
+  color: #ff9e8d;
+}
+#mineKey > span + span b {
+  color: #ffdb62;
+}
+#mineKey small {
+  display: block;
+  color: #b8cbdd;
+  margin-top: 4px;
+  font-size: 12px;
+}
+@media (max-width: 940px) {
+  #mineKey:not(:empty) {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+    margin: 7px 0;
+  }
+}
+#visionSetup {
+  margin-block: 6px 14px;
+  padding-block: 1px 10px;
+  border-block: 1px solid #29475d;
+}
+#visionHint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a8c4da;
+  margin: 4px 0 0;
+}
+#delaySetup {
+  margin-top: 10px;
+}
+#fleetCommand:not(:empty) {
+  flex: none;
+  padding: 7px 9px 9px;
+  background: #0c2233;
+  border: 1px solid #294e66;
+  border-radius: 7px;
+}
+#fleetCommand .tacticsHead {
+  margin: 0 0 6px;
+  color: var(--team);
+}
+#fleetCommand .tacticsHead span {
+  color: #b4cede;
+  font-size: 13px;
+}
+.allOrders,
+.allyOrders {
+  display: grid;
+  gap: 5px;
+}
+.allOrders {
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+#arena .allOrders button {
+  font-size: 13px;
+  padding: 6px 2px;
+}
+#arena .allOrders kbd {
+  font-size: 11px;
+  margin-right: 4px;
+}
+.allyOrders {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 6px;
+}
+.allyOrders label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--team);
+  font: 600 13px var(--mono);
+}
+#arena .allyOrders select {
+  flex: 1;
+  padding: 4px 6px;
+  font-size: 13px;
+}
+#arena #fleetSpeed {
+  font-variant-numeric: tabular-nums;
+}
+#arena #fleetCommand:not(:empty) ~ #fleetTactics #fleetRoster {
+  max-height: min(24dvh, 196px);
+}
+#arena #fleetOrders:not(:empty) ~ #fleetTactics .fleetBoat {
+  padding-block: 4px;
+}
+#arena #mineKey > span:nth-child(3) b {
+  color: #96eadf;
+}
+@media (max-width: 460px) {
+  #arena .allOrders {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 550px) {
+  #mineKey:not(:empty) {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #mineKey small {
+    max-width: 85px;
+  }
+  #arena #fleetSpeed {
+    padding-inline: 5px;
+  }
+}

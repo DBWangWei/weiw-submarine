@@ -1,0 +1,71 @@
+{
+  "版本": 1,
+  "首个种子": 7000,
+  "地图数": 20,
+  "边长": 21,
+  "策略": [
+    "policy-01.json",
+    "policy-02.json",
+    "reader",
+    "camp"
+  ],
+  "场景": {
+    "默认": {
+      "mode": "ring",
+      "capacity": 32,
+      "clutter": 0.18,
+      "density": 0.06,
+      "idle_cost": true,
+      "restart_noise": false,
+      "move_ticks": 10,
+      "torpedo_ticks": 8,
+      "sonar_ticks": 32,
+      "reload_ticks": 180,
+      "refill_ticks": 40,
+      "endgame_ticks": 480,
+      "limit_ticks": 1200,
+      "idle_after_ticks": 80,
+      "idle_repeat_ticks": 40,
+      "mine_loss": 8,
+      "mine_detection": 0.9
+    },
+    "无静默惩罚": {
+      "mode": "ring",
+      "capacity": 32,
+      "clutter": 0.18,
+      "density": 0.06,
+      "idle_cost": false,
+      "restart_noise": false,
+      "move_ticks": 10,
+      "torpedo_ticks": 8,
+      "sonar_ticks": 32,
+      "reload_ticks": 180,
+      "refill_ticks": 40,
+      "endgame_ticks": 480,
+      "limit_ticks": 1200,
+      "idle_after_ticks": 80,
+      "idle_repeat_ticks": 40,
+      "mine_loss": 8,
+      "mine_detection": 0.9
+    },
+    "久停起步声": {
+      "mode": "ring",
+      "capacity": 32,
+      "clutter": 0.18,
+      "density": 0.06,
+      "idle_cost": true,
+      "restart_noise": true,
+      "move_ticks": 10,
+      "torpedo_ticks": 8,
+      "sonar_ticks": 32,
+      "reload_ticks": 180,
+      "refill_ticks": 40,
+      "endgame_ticks": 480,
+      "limit_ticks": 1200,
+      "idle_after_ticks": 80,
+      "idle_repeat_ticks": 40,
+      "mine_loss": 8,
+      "mine_detection": 0.9
+    }
+  }
+}

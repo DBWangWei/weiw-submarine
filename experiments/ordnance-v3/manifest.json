@@ -1,0 +1,23 @@
+{
+  "python": "3.12.4",
+  "hz": 4,
+  "matches": 80,
+  "sha256": {
+    "experiment.json": "8ace4c787bde0aa95a5cc9b9a9f189c645c5cb737e31d3c7f37dab531c66c029",
+    "matches.csv": "35b4563a7447fa3a7e664f735d655831ff4b20c8daed6903da9adce05f4ee3f5",
+    "policy-01.json": "09da4b3f73288b5633c33a30fdf4f075e001af818164ace4d4a553d1c9fb7051",
+    "replay-001.md": "01a03acbe5a59e44a8d8cdca703b1e3eb3157e80767ae4f5cb021dd8a85ad4d3",
+    "replay-002.md": "b0de979e4cfba4e300574d58171ddcca7905f531a4dc016fd8b02bec351d63bd",
+    "replay-017.md": "a2bb1e2f1a39bda836f04918f6d022665578f7c9a551ca085b28f17d3d8ed555",
+    "replay-018.md": "6562dea2241aa8e7d7992ddf1f5fcdc0550b2716e9fcdded7b82f5b05e70d74a",
+    "replay-033.md": "5fa6a471bf3584b1b0535185d9881a49b278500640fff8a661d79868d9a79c8d",
+    "replay-034.md": "e19fe763d2f8c89f17f1d770073260c849f59fb1cc10332d0c01d03fd9dfcc8d",
+    "replay-049.md": "da0bff1fa08daa10bb01ec539932feb28b57464cbcffaeef0060a16e150d9692",
+    "replay-050.md": "38fd1f056dac9cce19096a349c77fe19b8c6bd8589eea41063d686002955ebbe",
+    "replay-065.md": "ea8b813674c5cc6aeff589f3a6eba10bf63fd4eb82bc1648dcb57bd35fb10bf4",
+    "replay-066.md": "634f52c473676def946a3620a00c3dd28a734c42949cad5b0db1f0fe50b0ef7b",
+    "replays.zip": "c2d582eaee669c5d65eb1c6f365c62f7c54dd96987b378d7d93fb3fa29c7d9c0",
+    "source.zip": "579cd7c569976a501b6d93ae7f26a6e3dbab8e12a7a31767fd201a38a20493d6",
+    "summary.md": "cda5d2ac76f92029bd9bb6c6f1ecc916b996155748b482ebfaed6c0cbdecfe84"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "版本": 1,
+  "首个种子": 40,
+  "地图数": 12,
+  "边长": 21,
+  "策略": ["../strategies/ambush.json", "../strategies/probe.json"],
+  "场景": {
+    "默认": {},
+    "快速装填": {"reload_ticks": 120}
+  }
+}

@@ -1,0 +1,35 @@
+import os, pexpect, pathlib, tempfile
+with tempfile.TemporaryDirectory() as d:
+    init="""from submarine import terminal as t
+import sys,curses
+from pathlib import Path
+t.LOGS=Path(sys.argv[1])
+t.HZ=200
+curses.wrapper(t.session,40,'ring','tracker','both')
+"""
+    c=pexpect.spawn('/usr/bin/python3',['-c',init,d],env={**os.environ,'TERM':'xterm-256color','LANG':'zh_CN.UTF-8'},dimensions=(24,80),encoding='utf8',timeout=80)
+    c.expect('Enter 开始')
+    c.send('\r')
+    c.expect('艇体')
+    c.send(' ')
+    c.expect('扫到 2')
+    c.send('m')
+    c.expect('试探反制')
+    c.send('4')
+    c.expect('艇体')
+    c.send('f')
+    c.expect('揭晓艇位前')
+    c.send('2')
+    c.expect('你的判断 · 静默伏击')
+    c.expect('对手 · 择机探测')
+    c.send('n')
+    c.expect('Enter 开始')
+    c.send('\x1b')
+    c.expect(pexpect.EOF)
+    c.close()
+    files=list(pathlib.Path(d).glob('*.md'))
+    assert len(files)==1
+    s=files[0].read_text()
+    for string in ['静默伏击','择机探测','换图继续','射向或开火时机','辅助泵','识别水雷']:
+        assert string in s,string
+    print('OK: end-to-end terminal session with accelerated wall clock, guess, replay, local log, new chart & exit')
